@@ -1,0 +1,5 @@
+pandas
+pyarrow
+s3fs
+networkx
+matplotlib
