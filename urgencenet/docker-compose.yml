@@ -1,9 +1,8 @@
-# UrgenceNet.ma - Kafka (KRaft) + Spark standalone (1 master, 2 workers) + MinIO + Jupyter
 x-spark-worker: &spark-worker
   image: apache/spark:3.5.1-python3
   depends_on: [spark-master]
   volumes: ["./:/opt/project"]
-  environment: &worker-env
+  environment:
     SPARK_WORKER_CORES: "2"
     SPARK_WORKER_MEMORY: "2g"
 
@@ -26,7 +25,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_NUM_PARTITIONS: 3
 
-  kafka-init:            # creates the topic "urgences" with 3 partitions, then exits
+  kafka-init:
     image: apache/kafka:3.7.0
     depends_on: [kafka]
     restart: "no"
@@ -37,26 +36,14 @@ services:
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic urgences --partitions 3 --replication-factor 1
 
   minio:
-    image: minio/minio
+    image: bitnamilegacy/minio:latest
     container_name: minio
-    command: server /data --console-address ":9001"
     ports: ["9000:9000", "9001:9001"]
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin123
-    volumes: ["minio-data:/data"]
-
-  mc:                    # MinIO client: creates bucket "lake", stays up so you can `docker exec mc mc ...`
-    image: minio/mc
-    container_name: mc
-    depends_on: [minio]
-    volumes: ["./data:/data"]
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        until mc alias set local http://minio:9000 minioadmin minioadmin123; do sleep 2; done
-        mc mb -p local/lake
-        tail -f /dev/null
+      MINIO_DEFAULT_BUCKETS: lake
+    volumes: ["minio-data:/bitnami/minio/data"]
 
   spark-master:
     image: apache/spark:3.5.1-python3
@@ -75,15 +62,6 @@ services:
     <<: *spark-worker
     container_name: spark-worker-2
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
-
-  jupyter:               # optional: notebooks (watch the Python version, see README)
-    image: jupyter/pyspark-notebook:spark-3.5.0
-    container_name: jupyter
-    ports: ["8888:8888"]
-    environment:
-      SPARK_MASTER: spark://spark-master:7077
-      JUPYTER_TOKEN: urgencenet
-    volumes: ["./:/home/jovyan/work"]
 
 volumes:
   minio-data:
