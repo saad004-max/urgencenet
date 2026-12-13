@@ -7,3 +7,10 @@ graphx/project/project/
 .idea/
 .vscode/
 report/*.png
+logs/
+data/.dataset
+data/urgences_history.jsonl
+graphx/run_in_shell.scala
+spark-warehouse/
+__pycache__/
+*.pyc

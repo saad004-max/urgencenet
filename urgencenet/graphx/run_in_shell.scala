@@ -26,7 +26,7 @@ object GraphXAnalysis {
     val t0 = System.nanoTime()
 
     val fac   = spark.read.parquet(s"$base/gold/graph_export/vertices").filter($"type" === "FACILITY").select("id", "hospital_group")
-    val trans = spark.read.parquet(s"$base/gold/graph_export/edges").filter($"relationship" === "TRANSFERRED_TO").select("src", "dst")
+    val trans = spark.read.parquet(s"$base/gold/graph_export/edges").filter($"relationship" === "TRANSFERRED_TO" && $"src" =!= $"dst").select("src", "dst") // self-transfers are data errors
     val groups = fac.select("hospital_group").distinct.as[String].collect.sorted
 
     val perGroup: Seq[DataFrame] = groups.map { grp =>

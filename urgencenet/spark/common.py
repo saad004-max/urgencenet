@@ -1,7 +1,7 @@
 """Shared config: SparkSession (S3A/MinIO + Delta), schemas, paths."""
 import os
 from pyspark.sql import SparkSession
-from pyspark.sql.types import (StructType, StructField, StringType, IntegerType, TimestampType, LongType)
+from pyspark.sql.types import (StructType, StructField, StringType, IntegerType, TimestampType, LongType, DoubleType)
 
 BASE = "s3a://lake"
 KAFKA = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
@@ -22,7 +22,7 @@ FACILITY_SCHEMA = StructType([
     StructField("facility_id", StringType()), StructField("name", StringType()),
     StructField("city", StringType()), StructField("hospital_group", StringType()),
     StructField("type", StringType()), StructField("beds", IntegerType()),
-    StructField("latitude", StringType()), StructField("longitude", StringType())])
+    StructField("latitude", DoubleType()), StructField("longitude", DoubleType())])
 
 
 def get_spark(app):

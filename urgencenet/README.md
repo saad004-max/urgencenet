@@ -2,7 +2,8 @@
 
 Emergency-room events → **Kafka** → **Spark** (Core/RDD, SQL, Structured Streaming) → **MinIO** data lake
 (Bronze → Silver → Gold, Parquet then Delta Lake) → graph analysis with **GraphFrames** and **GraphX**,
-plus a **Streamlit** dashboard. All data is synthetic (pseudonymised patient ids).
+plus a **Streamlit** dashboard. The data comes from the course generator `data/producer.py` and the facility
+referential `data/facilities.json` (synthetic, pseudonymised patient ids).
 
 ```
 producer.py ──► Kafka (topic urgences, 3 partitions) ──► Spark Structured Streaming ──► MinIO lake
@@ -34,7 +35,8 @@ graphs (Part 6) → dashboard (http://localhost:8501). The first run downloads D
 | `./run.sh stop` | stop jobs, producer and containers (data kept) |
 | `./run.sh reset` | stop and **delete the lake** for a clean start |
 
-Tunables: `STREAM_SECONDS=240`, `BRONZE_SECONDS=60`, `RATE=20` (events/s), `DAG_WAIT=5` (seconds Part 2 stays
+Tunables: `STREAM_SECONDS=240`, `BRONZE_SECONDS=60`, `RATE=20` (events/s), `SPEED=60` (simulated time runs 60x faster, so a
+10-minute watermark is visible in 10 s), `DAG_WAIT=5` (seconds Part 2 stays
 alive; use `DAG_WAIT=60 ./run.sh batch` to capture the DAG at http://localhost:4040).
 Every job writes its output to `logs/`.
 
@@ -43,7 +45,7 @@ Every job writes its output to `logs/`.
 docker-compose.yml   Kafka (KRaft), topic init, MinIO, Spark master + 2 workers
 run.sh / run.bat     one-command launcher
 submit.sh            spark-submit wrapper (packages + S3A/Delta config)
-data/                gen_facilities.py, producer.py, upload_to_minio.py, requirements.txt
+data/                producer.py + facilities.json (course files), upload_to_minio.py, requirements.txt
 spark/               common.py, part1..part6 (PySpark), part5_gold_check.py
 graphx/              Scala/sbt project (GraphXAnalysis.scala)
 viz/                 part6_viz.py (NetworkX sub-graph + GraphX vs GraphFrames table)
@@ -84,15 +86,27 @@ checkpoints/
 ```
 List the lake: `python data/upload_to_minio.py --list`.
 
+## 5b. The data (course files)
+`data/facilities.json` (40 facilities: 4 CHU, 8 regional hospitals, 13 clinics, 15 health centres; groups GHT-Atlantique =
+Casablanca, GHT-Nord = Rabat + Tanger, GHT-Sud = Marrakech) and `data/producer.py` come with the assignment: do not regenerate them.
+`./run.sh start` writes `data/.dataset`; if it finds a different data set it wipes the old lake and Kafka topic first.
+- History: `python data/producer.py --mode file --n 50000 --output data/urgences_history.jsonl` (7 days from 2026-11-09, ~12 500 visits).
+- Stream: `--mode kafka --rate 20 --speed 60 --bootstrap localhost:9094` (the course default is port 9092; this stack publishes 9094 to the host).
+  `--dry-run` prints events instead of sending them.
+- Built-in data problems (what Parts 3 and 6 must find): ~5 % late events (they keep their *original* `event_time`, they just arrive late),
+  ~2 % duplicates, `wait_minutes` typed as "hhmm" (115 for 1 h 15, ~1 % of waits >= 60 min), visits triaged but never taken in charge
+  (patients who left, ~324 in the history), transfers to a facility itself or to an unknown id (F-041..F-049), and the planted network cases below.
+
 ## 6. Running part by part (manual, Git Bash)
 Always run from this folder. Before each Spark job make sure no old application holds the cores
 (http://localhost:8080, or `./run.sh status`).
 ```bash
 ./run.sh start                                              # once
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part1_session.py       # Part 1
+python data/producer.py --mode file --n 50000 --output data/urgences_history.jsonl   # history (once)
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part2_rdd.py 60        # Part 2 (60 = seconds kept alive for the DAG)
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part3_sql.py           # Part 3
-python data/producer.py --mode kafka --rate 20              # terminal B, keep running
+python data/producer.py --mode kafka --rate 20 --speed 60 --bootstrap localhost:9094   # terminal B, keep running
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part4_streaming.py raw,counts      # also: bronze | watermark
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part5_pipeline.py silver,tumbling  # also: sliding | session
 MSYS_NO_PATHCONV=1 ./submit.sh spark/part5_gold_check.py
@@ -118,10 +132,27 @@ anomalies, data-lake inventory. Env overrides: `LAKE_URI`, `MINIO_ENDPOINT`, `MI
 ## 8. Part 6 – graph model and rules
 Vertices: `P-…` patients, `F-…` facilities, `D-<group>-<service>` departments (each with `type`, `hospital_group`).
 Edges: `ADMITTED_AT`, `TREATED_IN`, `HAS_DEPARTMENT`, `TRANSFERRED_TO` (with visit_id, patient_id, event_time).
-Thresholds (constants at the top of `spark/part6_graphframes.py`): ≥ 4 transfers per patient; loop A→B→A by the same
-patient within 24 h; inter-group transfer only toward a CHU; degree > mean + 2σ; in-group share < 50 % (≥ 20 received).
-Centrality describes network structure (e.g. CHUs as hubs), it is not proof of a malfunction. GraphX's built-in
-`pageRank` ignores edge weights, so a weighted variant is also computed (`pagerank_weighted`).
+Self-transfers and transfers to unknown facilities are **reported as data errors and excluded** from motifs, degrees and GraphX.
+Centrality describes network structure (CHUs are hubs by design), not a malfunction. GraphX's built-in `pageRank` ignores
+edge weights, so a weighted variant is also computed (`pagerank_weighted`).
+
+Rules (constants at the top of `spark/part6_graphframes.py`; output `gold/graph_analysis/anomalies`, column `severity`):
+| Rule | Threshold | Severity | Result on the course data |
+|---|---|---|---|
+| `DATA_SELF_TRANSFER` / `DATA_UNKNOWN_FACILITY` | A→A / destination not in the referential | ERREUR | 3 / 4 |
+| `PATIENT_MANY_TRANSFERS` | ≥ 4 transfers | ALERTE | 3 (two planted chains of 4-5 transfers repeated; one natural patient) |
+| `LOOP_A_B_A` | same patient A→B→A within 24 h, **no CHU involved** | ALERTE | 10, all F-005 ⇄ F-014 (planted) |
+| `LOOP_VIA_CHU` | same, one end is a CHU | INFO | 24 : return to the origin after a CHU opinion, legitimate (a naive loop rule would flag them wrongly) |
+| `CROSS_GROUP_NOT_CHU` | inter-group transfer to a non-CHU | ALERTE | 8, all F-026 → F-013 (planted) |
+| `CROSS_GROUP_RETURN` | same, but the patient is returning to the facility it came from (≤ 24 h) | INFO | 2 : legitimate |
+| `LOW_IN_GROUP_SHARE` | ≥ 10 transfers received and < 75 % from the facility's own group | ALERTE | F-013 (73 %) |
+| `HIGH_DEGREE_FOR_TYPE` | degree z-score **inside the facility type** > 2 and degree ≥ 15 | ALERTE | F-027 (hub clinic, 52 incoming vs ≤ 12 for other clinics) + F-026, F-010 |
+| `NOMAD_PATIENT` | ≥ 4 facilities within 48 h and ≥ 8 spontaneous visits, no transfer between them | ALERTE | 2 (P-13872 planted; P-05364 natural) |
+
+Relevance of the rules (for the report): a global "degree > mean + 2σ" only returns the CHUs and misses the hub clinic, hence the
+per-type z-score; at 4 facilities in 48 h alone the nomad rule flags 14 patients for one real case, hence the extra visit-count
+condition; the in-group share threshold (75 %) was calibrated on this data (at 70 % nothing is flagged), so it may not transfer to other data.
+F-026 (sender of the inter-group transfers) and F-010 (small centre) are hub-rule alerts that are explained by planted cases or noise.
 
 ## 9. Troubleshooting
 | Symptom | Fix |
@@ -130,6 +161,7 @@ Centrality describes network structure (e.g. CHUs as hubs), it is not proof of a
 | `no configuration file provided` / `./run.sh: No such file` | you are in the wrong folder; `cd` to the one containing `docker-compose.yml` |
 | `TLS handshake timeout` while pulling | unstable network: switch network/disable VPN, `docker pull <image>` one by one, retry |
 | `minio/minio` or `minio/mc` "pull access denied" | those public images were withdrawn; the compose file uses `bitnamilegacy/minio`; the Windows `mc.exe` is gone too, so uploads use `data/upload_to_minio.py` |
+| New data set (different `facilities.json`/`producer.py`) behaves strangely | `./run.sh reset` then `./run.sh all` (the launcher also does it automatically when `data/.dataset` changes) |
 | `container name "/minio" already in use` | `docker rm -f minio` (or `./run.sh stop` then `start`) |
 | `Initial job has not accepted any resources` | an old Spark app holds the cores: `./run.sh status`, kill it on :8080 or run `./run.sh stop` |
 | `No module named 'numpy'` in Part 6 | `docker exec -u root <spark-container> python3 -m pip install numpy` (master and both workers) |

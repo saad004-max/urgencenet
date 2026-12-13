@@ -7,7 +7,7 @@ io.delta#delta-spark_2.12 added as a dependency
 org.apache.hadoop#hadoop-aws added as a dependency
 com.amazonaws#aws-java-sdk-bundle added as a dependency
 graphframes#graphframes added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-9c04efc3-1195-44c3-bae8-e70038c380d6;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5c1dbac9-b07f-4468-bcdd-12de21fa1645;1.0
 	confs: [default]
 	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 in central
 	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 in central
@@ -27,7 +27,7 @@ graphframes#graphframes added as a dependency
 	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
 	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
 	found graphframes#graphframes;0.8.3-spark3.5-s_2.12 in spark-packages
-:: resolution report :: resolve 559ms :: artifacts dl 17ms
+:: resolution report :: resolve 547ms :: artifacts dl 23ms
 	:: modules in use:
 	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
@@ -55,232 +55,335 @@ graphframes#graphframes added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   19  |   0   |   0   |   1   ||   18  |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-9c04efc3-1195-44c3-bae8-e70038c380d6
+:: retrieving :: org.apache.spark#spark-submit-parent-5c1dbac9-b07f-4468-bcdd-12de21fa1645
 	confs: [default]
-	0 artifacts copied, 18 already retrieved (0kB/11ms)
-26/12/13 11:54:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/13 11:54:59 INFO SparkContext: Running Spark version 3.5.1
-26/12/13 11:54:59 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
-26/12/13 11:54:59 INFO SparkContext: Java version 11.0.22
-26/12/13 11:54:59 INFO ResourceUtils: ==============================================================
-26/12/13 11:54:59 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/13 11:54:59 INFO ResourceUtils: ==============================================================
-26/12/13 11:54:59 INFO SparkContext: Submitted application: urgencenet-part6-graphframes
-26/12/13 11:54:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/13 11:54:59 INFO ResourceProfile: Limiting resource is cpu
-26/12/13 11:54:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/13 11:54:59 INFO SecurityManager: Changing view acls to: spark
-26/12/13 11:54:59 INFO SecurityManager: Changing modify acls to: spark
-26/12/13 11:54:59 INFO SecurityManager: Changing view acls groups to: 
-26/12/13 11:54:59 INFO SecurityManager: Changing modify acls groups to: 
-26/12/13 11:54:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
-26/12/13 11:55:00 INFO Utils: Successfully started service 'sparkDriver' on port 44603.
-26/12/13 11:55:00 INFO SparkEnv: Registering MapOutputTracker
-26/12/13 11:55:00 INFO SparkEnv: Registering BlockManagerMaster
-26/12/13 11:55:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
-26/12/13 11:55:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/13 11:55:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/13 11:55:00 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-051392b3-2cbc-467f-9fa8-1e26a9f20139
-26/12/13 11:55:00 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
-26/12/13 11:55:00 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/13 11:55:00 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/13 11:55:00 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:44603/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://spark-master:44603/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://spark-master:44603/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://spark-master:44603/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at spark://spark-master:44603/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:44603/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://spark-master:44603/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://spark-master:44603/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://spark-master:44603/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://spark-master:44603/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://spark-master:44603/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://spark-master:44603/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://spark-master:44603/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://spark-master:44603/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://spark-master:44603/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar at spark://spark-master:44603/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://spark-master:44603/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://spark-master:44603/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO SparkContext: Added file file:///opt/project/spark/common.py at spark://spark-master:44603/files/common.py with timestamp 1797162899798
-26/12/13 11:55:00 INFO Utils: Copying /opt/project/spark/common.py to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/common.py
-26/12/13 11:55:00 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:44603/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO Utils: Copying /tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar
-26/12/13 11:55:00 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://spark-master:44603/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO Utils: Copying /tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/io.delta_delta-spark_2.12-3.2.0.jar
-26/12/13 11:55:00 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://spark-master:44603/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.hadoop_hadoop-aws-3.3.4.jar
-26/12/13 11:55:00 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://spark-master:44603/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797162899798
-26/12/13 11:55:00 INFO Utils: Copying /tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at spark://spark-master:44603/files/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:44603/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://spark-master:44603/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.kafka_kafka-clients-3.4.1.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://spark-master:44603/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/com.google.code.findbugs_jsr305-3.0.0.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://spark-master:44603/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.commons_commons-pool2-2.11.1.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://spark-master:44603/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://spark-master:44603/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.lz4_lz4-java-1.8.0.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://spark-master:44603/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.xerial.snappy_snappy-java-1.1.10.3.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://spark-master:44603/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.slf4j_slf4j-api-2.0.7.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://spark-master:44603/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.apache.hadoop_hadoop-client-api-3.3.4.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://spark-master:44603/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/commons-logging_commons-logging-1.1.3.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar at spark://spark-master:44603/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/io.delta_delta-storage-3.2.0.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://spark-master:44603/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.antlr_antlr4-runtime-4.9.3.jar
-26/12/13 11:55:01 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://spark-master:44603/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797162899798
-26/12/13 11:55:01 INFO Utils: Copying /tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-9abcd959-1b81-49db-a8d1-f6734a320c3f/userFiles-7dfa0f64-bbde-4535-bb85-d5e818cf5ec4/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
-26/12/13 11:55:01 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
-26/12/13 11:55:01 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 33 ms (0 ms spent in bootstraps)
-26/12/13 11:55:01 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261213115501-0016
-26/12/13 11:55:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213115501-0016/0 on worker-20261213111859-172.18.0.6-43955 (172.18.0.6:43955) with 2 core(s)
-26/12/13 11:55:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213115501-0016/0 on hostPort 172.18.0.6:43955 with 2 core(s), 1024.0 MiB RAM
-26/12/13 11:55:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213115501-0016/1 on worker-20261213111859-172.18.0.7-34965 (172.18.0.7:34965) with 2 core(s)
-26/12/13 11:55:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213115501-0016/1 on hostPort 172.18.0.7:34965 with 2 core(s), 1024.0 MiB RAM
-26/12/13 11:55:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33069.
-26/12/13 11:55:01 INFO NettyBlockTransferService: Server created on spark-master:33069
-26/12/13 11:55:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
-26/12/13 11:55:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 33069, None)
-26/12/13 11:55:01 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:33069 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 33069, None)
-26/12/13 11:55:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 33069, None)
-26/12/13 11:55:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 33069, None)
-26/12/13 11:55:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213115501-0016/1 is now RUNNING
-26/12/13 11:55:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213115501-0016/0 is now RUNNING
-26/12/13 11:55:02 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
-26/12/13 11:55:02 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+	0 artifacts copied, 18 already retrieved (0kB/18ms)
+26/12/13 15:51:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 15:51:12 INFO SparkContext: Running Spark version 3.5.1
+26/12/13 15:51:12 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/13 15:51:12 INFO SparkContext: Java version 11.0.22
+26/12/13 15:51:12 INFO ResourceUtils: ==============================================================
+26/12/13 15:51:12 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 15:51:12 INFO ResourceUtils: ==============================================================
+26/12/13 15:51:12 INFO SparkContext: Submitted application: urgencenet-part6-graphframes
+26/12/13 15:51:12 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 15:51:12 INFO ResourceProfile: Limiting resource is cpu
+26/12/13 15:51:12 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 15:51:12 INFO SecurityManager: Changing view acls to: spark
+26/12/13 15:51:12 INFO SecurityManager: Changing modify acls to: spark
+26/12/13 15:51:12 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 15:51:12 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 15:51:12 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/13 15:51:13 INFO Utils: Successfully started service 'sparkDriver' on port 38945.
+26/12/13 15:51:13 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 15:51:13 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 15:51:13 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 15:51:13 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 15:51:13 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 15:51:13 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-67f856b0-f84b-4a8d-8916-566808b6950b
+26/12/13 15:51:13 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/13 15:51:13 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 15:51:13 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 15:51:13 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:38945/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://spark-master:38945/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://spark-master:38945/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://spark-master:38945/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at spark://spark-master:38945/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:38945/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://spark-master:38945/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://spark-master:38945/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://spark-master:38945/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://spark-master:38945/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://spark-master:38945/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://spark-master:38945/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://spark-master:38945/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://spark-master:38945/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://spark-master:38945/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar at spark://spark-master:38945/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://spark-master:38945/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added JAR file:///tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://spark-master:38945/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO SparkContext: Added file file:///opt/project/spark/common.py at spark://spark-master:38945/files/common.py with timestamp 1797177072778
+26/12/13 15:51:13 INFO Utils: Copying /opt/project/spark/common.py to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/common.py
+26/12/13 15:51:13 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:38945/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO Utils: Copying /tmp/.ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar
+26/12/13 15:51:13 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://spark-master:38945/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO Utils: Copying /tmp/.ivy/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/13 15:51:13 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://spark-master:38945/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/13 15:51:13 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://spark-master:38945/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797177072778
+26/12/13 15:51:13 INFO Utils: Copying /tmp/.ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at spark://spark-master:38945/files/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at spark://spark-master:38945/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://spark-master:38945/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://spark-master:38945/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://spark-master:38945/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://spark-master:38945/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://spark-master:38945/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.lz4_lz4-java-1.8.0.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://spark-master:38945/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://spark-master:38945/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.slf4j_slf4j-api-2.0.7.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://spark-master:38945/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://spark-master:38945/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/commons-logging_commons-logging-1.1.3.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar at spark://spark-master:38945/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/io.delta_delta-storage-3.2.0.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://spark-master:38945/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/13 15:51:14 INFO SparkContext: Added file file:///tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://spark-master:38945/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797177072778
+26/12/13 15:51:14 INFO Utils: Copying /tmp/.ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-bf0cc6af-e2c5-431d-a7eb-074e3690fc64/userFiles-9011bffa-c415-4bc0-9a8c-941d4bf17010/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/13 15:51:14 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/13 15:51:14 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 34 ms (0 ms spent in bootstraps)
+26/12/13 15:51:14 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261213155114-0006
+26/12/13 15:51:14 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213155114-0006/0 on worker-20261213154125-172.18.0.7-36161 (172.18.0.7:36161) with 2 core(s)
+26/12/13 15:51:14 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213155114-0006/0 on hostPort 172.18.0.7:36161 with 2 core(s), 1024.0 MiB RAM
+26/12/13 15:51:14 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213155114-0006/1 on worker-20261213154125-172.18.0.6-38537 (172.18.0.6:38537) with 2 core(s)
+26/12/13 15:51:14 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213155114-0006/1 on hostPort 172.18.0.6:38537 with 2 core(s), 1024.0 MiB RAM
+26/12/13 15:51:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45921.
+26/12/13 15:51:14 INFO NettyBlockTransferService: Server created on spark-master:45921
+26/12/13 15:51:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 15:51:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 45921, None)
+26/12/13 15:51:14 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:45921 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 45921, None)
+26/12/13 15:51:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 45921, None)
+26/12/13 15:51:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 45921, None)
+26/12/13 15:51:14 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213155114-0006/0 is now RUNNING
+26/12/13 15:51:14 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213155114-0006/1 is now RUNNING
+26/12/13 15:51:14 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/13 15:51:15 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 == Vertices by group/type ==
 +--------------+----------+-----+
 |hospital_group|      type|count|
 +--------------+----------+-----+
-|GHT-Atlantique|DEPARTMENT|    7|
-|GHT-Atlantique|  FACILITY|   20|
-|GHT-Atlantique|   PATIENT| 2907|
-|      GHT-Nord|DEPARTMENT|    7|
-|      GHT-Nord|  FACILITY|   10|
-|      GHT-Nord|   PATIENT| 1466|
-|       GHT-Sud|DEPARTMENT|    7|
+|GHT-Atlantique|DEPARTMENT|    8|
+|GHT-Atlantique|  FACILITY|   14|
+|GHT-Atlantique|   PATIENT| 2748|
+|      GHT-Nord|DEPARTMENT|    8|
+|      GHT-Nord|  FACILITY|   16|
+|      GHT-Nord|   PATIENT| 2865|
+|       GHT-Sud|DEPARTMENT|    8|
 |       GHT-Sud|  FACILITY|   10|
-|       GHT-Sud|   PATIENT| 1754|
+|       GHT-Sud|   PATIENT| 1745|
 +--------------+----------+-----+
 
 == Edges by relationship ==
 +--------------+-----+
 |  relationship|count|
 +--------------+-----+
-|    TREATED_IN|12264|
-|   ADMITTED_AT|12283|
-|HAS_DEPARTMENT|  278|
-|TRANSFERRED_TO| 1730|
+|    TREATED_IN|12145|
+|   ADMITTED_AT|12477|
+|HAS_DEPARTMENT|  190|
+|TRANSFERRED_TO|  582|
 +--------------+-----+
 
 == Edges by source group and relationship ==
 +--------------+--------------+-----+
 |     src_group|  relationship|count|
 +--------------+--------------+-----+
-|GHT-Atlantique|   ADMITTED_AT| 5790|
-|GHT-Atlantique|HAS_DEPARTMENT|  138|
-|GHT-Atlantique|TRANSFERRED_TO|  844|
-|GHT-Atlantique|    TREATED_IN| 5783|
-|      GHT-Nord|   ADMITTED_AT| 2944|
-|      GHT-Nord|HAS_DEPARTMENT|   70|
-|      GHT-Nord|TRANSFERRED_TO|  404|
-|      GHT-Nord|    TREATED_IN| 2938|
-|       GHT-Sud|   ADMITTED_AT| 3549|
-|       GHT-Sud|HAS_DEPARTMENT|   70|
-|       GHT-Sud|TRANSFERRED_TO|  482|
-|       GHT-Sud|    TREATED_IN| 3543|
+|GHT-Atlantique|   ADMITTED_AT| 4675|
+|GHT-Atlantique|HAS_DEPARTMENT|   65|
+|GHT-Atlantique|TRANSFERRED_TO|  221|
+|GHT-Atlantique|    TREATED_IN| 4530|
+|      GHT-Nord|   ADMITTED_AT| 4849|
+|      GHT-Nord|HAS_DEPARTMENT|   77|
+|      GHT-Nord|TRANSFERRED_TO|  217|
+|      GHT-Nord|    TREATED_IN| 4737|
+|       GHT-Sud|   ADMITTED_AT| 2953|
+|       GHT-Sud|HAS_DEPARTMENT|   48|
+|       GHT-Sud|TRANSFERRED_TO|  144|
+|       GHT-Sud|    TREATED_IN| 2878|
 +--------------+--------------+-----+
 
 == Data consistency ==
-transfers to a non-existent facility: 0
-transfers facility -> itself        : 0
+transfers to a non-existent facility: 4
++---------+----------+-----+-----+
+|visit_id |patient_id|src  |dst  |
++---------+----------+-----+-----+
+|V-0007756|P-19439   |F-014|F-045|
+|V-0004907|P-10508   |F-034|F-045|
+|V-0011001|P-11073   |F-015|F-046|
+|V-0002112|P-14131   |F-015|F-042|
++---------+----------+-----+-----+
+
+transfers facility -> itself        : 3
++---------+----------+-----+-----+
+|visit_id |patient_id|src  |dst  |
++---------+----------+-----+-----+
+|V-0006286|P-16661   |F-001|F-001|
+|V-0010280|P-05823   |F-001|F-001|
+|V-0002510|P-18788   |F-019|F-019|
++---------+----------+-----+-----+
+
 == Inter-group transfers (allowed only toward a CHU) ==
 +--------------+--------------+----------------+-----+
 |     src_group|     dst_group|        dst_type|count|
 +--------------+--------------+----------------+-----+
-|GHT-Atlantique|      GHT-Nord|             CHU|   30|
-|GHT-Atlantique|       GHT-Sud|             CHU|   48|
-|      GHT-Nord|GHT-Atlantique|        CLINIQUE|    1|
-|      GHT-Nord|GHT-Atlantique|             CHU|   27|
+|GHT-Atlantique|      GHT-Nord|             CHU|   14|
+|GHT-Atlantique|       GHT-Sud|             CHU|    4|
+|      GHT-Nord|GHT-Atlantique|HOPITAL_REGIONAL|    9|
+|      GHT-Nord|GHT-Atlantique|             CHU|    6|
 |      GHT-Nord|GHT-Atlantique|    CENTRE_SANTE|    1|
-|      GHT-Nord|       GHT-Sud|             CHU|   13|
-|       GHT-Sud|GHT-Atlantique|             CHU|   28|
-|       GHT-Sud|GHT-Atlantique|HOPITAL_REGIONAL|    1|
-|       GHT-Sud|      GHT-Nord|             CHU|   20|
+|      GHT-Nord|       GHT-Sud|             CHU|    7|
+|       GHT-Sud|GHT-Atlantique|             CHU|    3|
+|       GHT-Sud|      GHT-Nord|             CHU|   11|
 +--------------+--------------+----------------+-----+
 
-violations (cross-group, destination not a CHU): 3
-chains A->B->C (same patient): 39 | loops A->B->A (same patient): 186 | patients admitted in >1 facility: 3431
+cross-group transfers to a non-CHU: total / returns to origin (legit) / real violations: 10 2 8
++-----+-----+---------+-----+
+|  src|  dst|is_return|count|
++-----+-----+---------+-----+
+|F-026|F-013|        0|    8|
+|F-015|F-014|        1|    1|
+|F-015|F-010|        1|    1|
++-----+-----+---------+-----+
+
+chains A->B->C (same patient): 19 | loops A->B->A (same patient): 34 | patients admitted in >1 facility: 2978
 +-----+-----+-----+-------+
 |    A|    B|    C|patient|
 +-----+-----+-----+-------+
-|F-023|F-025|F-021|P-04700|
-|F-025|F-021|F-028|P-03766|
-|F-022|F-024|F-021|P-05319|
-|F-026|F-031|F-038|P-02667|
-|F-024|F-021|F-030|P-00388|
-|F-025|F-028|F-021|P-01947|
-|F-026|F-011|F-001|P-07570|
-|F-026|F-021|F-011|P-07462|
-|F-011|F-001|F-019|P-07459|
-|F-013|F-001|F-031|P-05336|
+|F-006|F-012|F-001|P-05342|
+|F-003|F-004|F-007|P-07906|
+|F-004|F-007|F-001|P-07906|
+|F-008|F-004|F-010|P-07906|
+|F-004|F-010|F-003|P-07906|
+|F-010|F-003|F-013|P-07906|
+|F-010|F-003|F-004|P-07906|
+|F-034|F-033|F-031|P-09677|
+|F-038|F-033|F-031|P-13950|
+|F-032|F-031|F-033|P-12048|
 +-----+-----+-----+-------+
 only showing top 10 rows
 
-degree thresholds: in > 174.6, out > 171.4
-+-----+--------------+----------------------------+----------+-----------+
-|id   |hospital_group|name                        |in_deg_all|out_deg_all|
-+-----+--------------+----------------------------+----------+-----------+
-|F-001|GHT-Atlantique|Chu Casablanca 1            |291       |217        |
-|F-011|GHT-Atlantique|Chu Rabat 1                 |250       |254        |
-|F-021|GHT-Sud       |Chu Marrakech 1             |214       |227        |
-|F-031|GHT-Nord      |Chu Tanger 1                |172       |187        |
-|F-023|GHT-Sud       |Hopital Regional Marrakech 2|45        |90         |
-|F-027|GHT-Sud       |Clinique Marrakech 4        |36        |15         |
-|F-030|GHT-Sud       |Centre Sante Marrakech 3    |36        |9          |
-|F-024|GHT-Sud       |Clinique Marrakech 1        |33        |25         |
-|F-037|GHT-Nord      |Clinique Tanger 4           |33        |22         |
-|F-025|GHT-Sud       |Clinique Marrakech 2        |30        |21         |
-+-----+--------------+----------------------------+----------+-----------+
-only showing top 10 rows
+== Highest in-degrees (with z-score inside facility type) ==
++-----+-------------------------------+--------------+----------------+----------+-----------+-----+-----+
+|id   |name                           |hospital_group|facility_type   |in_deg_all|out_deg_all|in_z |out_z|
++-----+-------------------------------+--------------+----------------+----------+-----------+-----+-----+
+|F-001|CHU de Casablanca              |GHT-Atlantique|CHU             |123       |13         |1.19 |-0.38|
+|F-031|CHU de Marrakech               |GHT-Sud       |CHU             |97        |10         |0.42 |-1.02|
+|F-015|CHU de Rabat                   |GHT-Nord      |CHU             |64        |21         |-0.55|1.35 |
+|F-027|Clinique Marshan               |GHT-Nord      |CLINIQUE        |52        |8          |3.24 |-0.41|
+|F-024|CHU de Tanger                  |GHT-Nord      |CHU             |47        |15         |-1.05|0.05 |
+|F-013|Hôpital régional Sidi Bernoussi|GHT-Atlantique|HOPITAL_REGIONAL|30        |24         |1.59 |0.54 |
+|F-032|Hôpital régional Daoudiate     |GHT-Sud       |HOPITAL_REGIONAL|25        |31         |0.8  |1.58 |
+|F-012|Hôpital régional Hay Hassani   |GHT-Atlantique|HOPITAL_REGIONAL|24        |18         |0.64 |-0.35|
+|F-014|Hôpital régional Aïn Sebaâ     |GHT-Atlantique|HOPITAL_REGIONAL|21        |29         |0.16 |1.28 |
+|F-025|Hôpital régional Beni Makada   |GHT-Nord      |HOPITAL_REGIONAL|17        |15         |-0.48|-0.8 |
+|F-033|Hôpital régional Massira       |GHT-Sud       |HOPITAL_REGIONAL|17        |15         |-0.48|-0.8 |
+|F-016|Hôpital régional Hay Riad      |GHT-Nord      |HOPITAL_REGIONAL|16        |14         |-0.64|-0.95|
++-----+-------------------------------+--------------+----------------+----------+-----------+-----+-----+
+only showing top 12 rows
 
 == Distribution of transfers per patient (threshold relevance) ==
 +---+-----+
 |  n|count|
 +---+-----+
-|  1| 1082|
-|  2|  255|
-|  3|   39|
-|  4|    4|
-|  5|    1|
+|  1|  471|
+|  2|   34|
+|  3|    5|
+|  4|    1|
+|  8|    1|
+|  9|    1|
 +---+-----+
 
-== Alerts by rule ==
+== In-group share of received transfers (lowest first, >= 5 received) ==
++-----+--------+--------+------------------+
+|  dst|received|in_group|             share|
++-----+--------+--------+------------------+
+|F-013|      30|      22|0.7333333333333333|
+|F-024|      47|      36|0.7659574468085106|
+|F-015|      64|      50|           0.78125|
+|F-031|      97|      86|0.8865979381443299|
+|F-001|     123|     114| 0.926829268292683|
+|F-014|      21|      20|0.9523809523809523|
+|F-033|      17|      17|               1.0|
+|F-017|      10|      10|               1.0|
++-----+--------+--------+------------------+
+only showing top 8 rows
+
+== Alerts by rule and severity ==
++----------------------+--------+-----+
+|rule                  |severity|count|
++----------------------+--------+-----+
+|CROSS_GROUP_NOT_CHU   |ALERTE  |8    |
+|HIGH_DEGREE_FOR_TYPE  |ALERTE  |3    |
+|LOOP_A_B_A            |ALERTE  |10   |
+|LOW_IN_GROUP_SHARE    |ALERTE  |1    |
+|NOMAD_PATIENT         |ALERTE  |2    |
+|PATIENT_MANY_TRANSFERS|ALERTE  |3    |
+|DATA_SELF_TRANSFER    |ERREUR  |3    |
+|DATA_UNKNOWN_FACILITY |ERREUR  |4    |
+|CROSS_GROUP_RETURN    |INFO    |2    |
+|LOOP_VIA_CHU          |INFO    |24   |
++----------------------+--------+-----+
+
+== Alerts by group and rule ==
 +--------------+--------------------+-----+
 |hospital_group|                rule|count|
 +--------------+--------------------+-----+
-|GHT-Atlantique|         HIGH_DEGREE|    2|
-|GHT-Atlantique|          LOOP_A_B_A|   91|
+|GHT-Atlantique|  DATA_SELF_TRANSFER|    2|
+|GHT-Atlantique|DATA_UNKNOWN_FACI...|    1|
+|GHT-Atlantique|HIGH_DEGREE_FOR_TYPE|    1|
+|GHT-Atlantique|          LOOP_A_B_A|   10|
+|GHT-Atlantique|        LOOP_VIA_CHU|    9|
+|GHT-Atlantique|  LOW_IN_GROUP_SHARE|    1|
+|GHT-Atlantique|       NOMAD_PATIENT|    2|
 |GHT-Atlantique|PATIENT_MANY_TRAN...|    2|
-|      GHT-Nord| CROSS_GROUP_NOT_CHU|    2|
-|      GHT-Nord|         HIGH_DEGREE|    1|
-|      GHT-Nord|          LOOP_A_B_A|   46|
-|      GHT-Nord|PATIENT_MANY_TRAN...|    2|
-|       GHT-Sud| CROSS_GROUP_NOT_CHU|    1|
-|       GHT-Sud|         HIGH_DEGREE|    1|
-|       GHT-Sud|          LOOP_A_B_A|   49|
-|       GHT-Sud|PATIENT_MANY_TRAN...|    1|
+|      GHT-Nord| CROSS_GROUP_NOT_CHU|    8|
+|      GHT-Nord|  CROSS_GROUP_RETURN|    2|
+|      GHT-Nord|  DATA_SELF_TRANSFER|    1|
+|      GHT-Nord|DATA_UNKNOWN_FACI...|    2|
+|      GHT-Nord|HIGH_DEGREE_FOR_TYPE|    2|
+|      GHT-Nord|        LOOP_VIA_CHU|    8|
+|      GHT-Nord|PATIENT_MANY_TRAN...|    1|
+|       GHT-Sud|DATA_UNKNOWN_FACI...|    1|
+|       GHT-Sud|        LOOP_VIA_CHU|    7|
 +--------------+--------------------+-----+
 
-GraphFrames total time: 61.3s
++----------------------+---------+--------------+----------------------------------------------------------------------------------+
+|rule                  |entity_id|hospital_group|detail                                                                            |
++----------------------+---------+--------------+----------------------------------------------------------------------------------+
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0000434                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0006953                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0001884                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0005545                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0003689                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0011473                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0009983                                 |
+|CROSS_GROUP_NOT_CHU   |F-013    |GHT-Nord      |F-026 -> F-013 (HOPITAL_REGIONAL) visit V-0008298                                 |
+|DATA_SELF_TRANSFER    |F-001    |GHT-Atlantique|visit V-0006286: F-001 -> F-001                                                   |
+|DATA_SELF_TRANSFER    |F-001    |GHT-Atlantique|visit V-0010280: F-001 -> F-001                                                   |
+|DATA_SELF_TRANSFER    |F-019    |GHT-Nord      |visit V-0002510: F-019 -> F-019                                                   |
+|DATA_UNKNOWN_FACILITY |F-045    |GHT-Atlantique|visit V-0007756: F-014 -> F-045 (absent du referentiel)                           |
+|DATA_UNKNOWN_FACILITY |F-046    |GHT-Nord      |visit V-0011001: F-015 -> F-046 (absent du referentiel)                           |
+|DATA_UNKNOWN_FACILITY |F-042    |GHT-Nord      |visit V-0002112: F-015 -> F-042 (absent du referentiel)                           |
+|DATA_UNKNOWN_FACILITY |F-045    |GHT-Sud       |visit V-0004907: F-034 -> F-045 (absent du referentiel)                           |
+|HIGH_DEGREE_FOR_TYPE  |F-010    |GHT-Atlantique|in=3 (z=2.9) out=30 (z=2.2) parmi les CENTRE_SANTE                                |
+|HIGH_DEGREE_FOR_TYPE  |F-026    |GHT-Nord      |in=1 (z=-0.3) out=19 (z=2.4) parmi les CLINIQUE                                   |
+|HIGH_DEGREE_FOR_TYPE  |F-027    |GHT-Nord      |in=52 (z=3.2) out=8 (z=-0.4) parmi les CLINIQUE                                   |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-09836: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-16713: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-04264: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-15713: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-005    |GHT-Atlantique|P-15713: F-005->F-014->F-005 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-03385: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-15816: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-00521: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-014    |GHT-Atlantique|P-17645: F-014->F-005->F-014 (aucun CHU impliqué)                                 |
+|LOOP_A_B_A            |F-005    |GHT-Atlantique|P-03385: F-005->F-014->F-005 (aucun CHU impliqué)                                 |
+|LOW_IN_GROUP_SHARE    |F-013    |GHT-Atlantique|part intra-groupe=0.73 sur 30 reçus                                               |
+|NOMAD_PATIENT         |P-13872  |GHT-Atlantique|4 établissements en 48 h, 12 passages spontanés au total, sans transfert entre eux|
+|NOMAD_PATIENT         |P-05364  |GHT-Atlantique|5 établissements en 48 h, 9 passages spontanés au total, sans transfert entre eux |
+|PATIENT_MANY_TRANSFERS|P-07906  |GHT-Atlantique|8 transfers                                                                       |
+|PATIENT_MANY_TRANSFERS|P-17645  |GHT-Atlantique|4 transfers                                                                       |
+|PATIENT_MANY_TRANSFERS|P-08942  |GHT-Nord      |9 transfers                                                                       |
++----------------------+---------+--------------+----------------------------------------------------------------------------------+
+
+GraphFrames total time: 78.3s

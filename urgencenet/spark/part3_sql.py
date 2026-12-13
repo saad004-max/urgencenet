@@ -48,7 +48,19 @@ chk = (a.join(c, "visit_id")
         .withColumn("wait_calc", (F.unix_timestamp("t_care") - F.unix_timestamp("t_arr")) / 60)
         .withColumn("ok", F.abs(F.col("wait_calc") - F.col("wait_minutes")) <= 1))
 chk.agg(F.count("*").alias("pairs"), F.sum(F.col("ok").cast("int")).alias("coherent")).show()
-print("(Mismatches come from the ~5% late events whose event_time was shifted back.)")
+# Incoherent rows: typically a wait >= 1 h typed by hand as "hhmm" (1 h 15 -> 115 instead of 75)
+bad = (chk.filter(~F.col("ok"))
+       .withColumn("typo_hhmm", (F.col("wait_minutes") >= 100) & (F.col("wait_minutes") % 100 < 60) &
+                   (F.abs(F.floor(F.col("wait_minutes") / 100) * 60 + F.col("wait_minutes") % 100 - F.col("wait_calc")) <= 1)))
+print("Incoherent wait_minutes, by cause (typo_hhmm = saisie 'hhmm'):")
+bad.groupBy("typo_hhmm").count().show()
+bad.select("visit_id", "wait_minutes", F.round("wait_calc", 1).alias("wait_recalculee"), "typo_hhmm").show(8)
+print("Late events keep their original event_time, so they do NOT explain mismatches; they only arrive late in the file/stream.")
+
+# Visits triaged but never taken in charge (patients who left without being seen)
+tri_v = clean.filter("status='TRIAGED'").select("visit_id").distinct()
+care_v = clean.filter("status='CARE_STARTED'").select("visit_id").distinct()
+print("Visits triaged but never CARE_STARTED (left without care):", tri_v.join(care_v, "visit_id", "left_anti").count())
 
 # Silver batch
 clean.write.mode("overwrite").partitionBy("city").parquet(f"{BASE}/silver/urgences_history")

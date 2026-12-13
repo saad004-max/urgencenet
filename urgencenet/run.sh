@@ -11,7 +11,7 @@
 #    status   containers, Spark apps, lake content
 #    stop     stop jobs/producer and containers (data kept)
 #    reset    stop and DELETE the lake (clean start)
-#  Tunables (env):  STREAM_SECONDS=240  BRONZE_SECONDS=60  RATE=20  DAG_WAIT=5
+#  Tunables (env):  STREAM_SECONDS=240  BRONZE_SECONDS=60  RATE=20  SPEED=60  DAG_WAIT=5
 # =====================================================================================
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -21,6 +21,8 @@ mkdir -p logs report
 STREAM_SECONDS=${STREAM_SECONDS:-240}
 BRONZE_SECONDS=${BRONZE_SECONDS:-60}
 RATE=${RATE:-20}
+SPEED=${SPEED:-60}          # simulated-time acceleration of the Kafka producer (60 = 1 h of events per minute)
+DATASET=official-v1       # stamp of the data files in use (data/facilities.json + data/producer.py from the course)
 DAG_WAIT=${DAG_WAIT:-5}
 PY=$(command -v python || command -v python3 || command -v py || true)
 
@@ -93,10 +95,10 @@ run_for() {  # run_for <seconds> <script> [args] : runs a streaming job in backg
 # ---------- producer ----------
 start_producer() {
   stop_producer
-  log "Producteur Kafka (${RATE} événements/s)"
-  "$PY" data/producer.py --mode kafka --rate "$RATE" > logs/producer.log 2>&1 &
+  log "Producteur Kafka officiel (${RATE} événements/s, temps simulé x${SPEED})"
+  "$PY" data/producer.py --mode kafka --rate "$RATE" --speed "$SPEED" --bootstrap localhost:9094 > logs/producer.log 2>&1 &
   echo $! > logs/producer.pid
-  sleep 6
+  sleep 12   # the official producer warms its simulation up for a few seconds before sending
   kill -0 "$(cat logs/producer.pid)" 2>/dev/null || { tail -15 logs/producer.log; die "le producteur s'est arrêté (voir logs/producer.log)"; }
   ok "producteur lancé (pid $(cat logs/producer.pid))"
 }
@@ -108,9 +110,16 @@ cleanup() { echo; warn "Interruption : arrêt du producteur et des jobs Spark…
 trap cleanup INT TERM
 
 # ---------- commands ----------
+dataset_changed() { [ "$(cat data/.dataset 2>/dev/null)" != "$DATASET" ]; }
+
 cmd_start() {
   log "1/5  Docker"
   docker info >/dev/null 2>&1 || die "Docker Desktop n'est pas démarré. Lance-le, attends « Engine running », puis relance."
+  [ -f data/facilities.json ] && [ -f data/producer.py ] || die "data/facilities.json et data/producer.py (fournis avec le sujet) sont requis."
+  if dataset_changed && { [ -n "$(docker compose ps -aq 2>/dev/null)" ] || docker volume ls -q | grep -q 'minio-data$'; }; then
+    warn "Nouveau jeu de données : l'ancien lac MinIO, ses checkpoints et l'ancien topic Kafka sont supprimés (aucun mélange)."
+    docker compose down -v --remove-orphans
+  fi
   log "2/5  Conteneurs"
   if ! docker compose up -d; then
     warn "Conteneurs en conflit : nettoyage puis nouvel essai"
@@ -137,8 +146,9 @@ cmd_start() {
   ok "dépendances ok"
 
   log "5/5  Données"
-  "$PY" data/gen_facilities.py
-  [ -f data/urgences_history.jsonl ] || "$PY" data/producer.py --mode file --n 50000
+  if dataset_changed; then rm -f data/urgences_history.jsonl; fi
+  [ -f data/urgences_history.jsonl ] || "$PY" data/producer.py --mode file --n 50000 --output data/urgences_history.jsonl
+  echo "$DATASET" > data/.dataset
   "$PY" data/upload_to_minio.py || die "envoi vers MinIO impossible"
   ok "lac prêt : http://localhost:8080 (Spark)"
 }
@@ -189,7 +199,7 @@ cmd_status() {
   echo; "$PY" data/upload_to_minio.py --list 2>/dev/null | head -60 || true
 }
 cmd_stop()  { stop_producer; kill_apps; docker compose down; ok "arrêté (données conservées)"; }
-cmd_reset() { stop_producer; docker compose down -v --remove-orphans; rm -f logs/.deps_ok data/urgences_history.jsonl; ok "tout est effacé (lac inclus). Relance : ./run.sh all"; }
+cmd_reset() { stop_producer; docker compose down -v --remove-orphans; rm -f logs/.deps_ok data/urgences_history.jsonl data/.dataset; ok "tout est effacé (lac inclus). Relance : ./run.sh all"; }
 
 cmd_all() {
   cmd_start; cmd_batch; cmd_stream; cmd_graph

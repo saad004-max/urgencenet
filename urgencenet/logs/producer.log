@@ -1,15 +1,38 @@
-500 events sent
-1000 events sent
-1500 events sent
-2000 events sent
-2500 events sent
-3000 events sent
-3500 events sent
-4000 events sent
-4500 events sent
-5000 events sent
-5500 events sent
-6000 events sent
-6500 events sent
-7000 events sent
-7500 events sent
+Envoi vers localhost:9094 / topic urgences : ~20.0 événements/s (Ctrl+C pour arrêter)
+Préchauffage de la simulation (quelques secondes) ...
+[2026-12-13T15:45:09Z] 208 événements envoyés (20.7/s)
+[2026-12-13T15:45:19Z] 419 événements envoyés (21.0/s)
+[2026-12-13T15:45:29Z] 622 événements envoyés (20.2/s)
+[2026-12-13T15:45:39Z] 826 événements envoyés (20.3/s)
+[2026-12-13T15:45:49Z] 1080 événements envoyés (25.4/s)
+[2026-12-13T15:45:59Z] 1301 événements envoyés (22.0/s)
+[2026-12-13T15:46:09Z] 1511 événements envoyés (20.8/s)
+[2026-12-13T15:46:19Z] 1741 événements envoyés (23.0/s)
+[2026-12-13T15:46:29Z] 1943 événements envoyés (20.1/s)
+[2026-12-13T15:46:39Z] 2174 événements envoyés (22.9/s)
+[2026-12-13T15:46:49Z] 2382 événements envoyés (20.7/s)
+[2026-12-13T15:47:00Z] 2609 événements envoyés (22.5/s)
+[2026-12-13T15:47:10Z] 2820 événements envoyés (21.1/s)
+[2026-12-13T15:47:20Z] 3043 événements envoyés (22.3/s)
+[2026-12-13T15:47:30Z] 3264 événements envoyés (21.9/s)
+[2026-12-13T15:47:40Z] 3496 événements envoyés (23.1/s)
+[2026-12-13T15:47:50Z] 3712 événements envoyés (21.6/s)
+[2026-12-13T15:48:00Z] 3919 événements envoyés (20.6/s)
+[2026-12-13T15:48:10Z] 4131 événements envoyés (20.9/s)
+[2026-12-13T15:48:20Z] 4330 événements envoyés (19.8/s)
+[2026-12-13T15:48:30Z] 4524 événements envoyés (19.4/s)
+[2026-12-13T15:48:40Z] 4720 événements envoyés (19.5/s)
+[2026-12-13T15:48:50Z] 4890 événements envoyés (16.8/s)
+[2026-12-13T15:49:00Z] 5100 événements envoyés (20.9/s)
+[2026-12-13T15:49:10Z] 5329 événements envoyés (22.8/s)
+[2026-12-13T15:49:20Z] 5547 événements envoyés (21.5/s)
+[2026-12-13T15:49:30Z] 5749 événements envoyés (20.2/s)
+[2026-12-13T15:49:40Z] 5972 événements envoyés (22.0/s)
+[2026-12-13T15:49:50Z] 6190 événements envoyés (21.8/s)
+[2026-12-13T15:50:00Z] 6400 événements envoyés (21.0/s)
+[2026-12-13T15:50:11Z] 6603 événements envoyés (20.2/s)
+[2026-12-13T15:50:21Z] 6806 événements envoyés (20.3/s)
+[2026-12-13T15:50:31Z] 7003 événements envoyés (19.5/s)
+[2026-12-13T15:50:41Z] 7206 événements envoyés (20.3/s)
+[2026-12-13T15:50:51Z] 7390 événements envoyés (18.3/s)
+[2026-12-13T15:51:01Z] 7596 événements envoyés (20.4/s)
