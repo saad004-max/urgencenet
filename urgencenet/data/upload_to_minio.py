@@ -1,23 +1,17 @@
-import boto3, sys, os
-from botocore.exceptions import ClientError
+"""Uploads facilities.json + urgences_history.jsonl to MinIO (bucket lake). `--list` only lists the bucket."""
+import os, sys
+import s3fs
 
-s3 = boto3.client("s3", endpoint_url="http://localhost:9000",
-                  aws_access_key_id="minioadmin", aws_secret_access_key="minioadmin123")
-try:
-    s3.create_bucket(Bucket="lake")
-except ClientError as e:
-    print("bucket:", e.response["Error"]["Code"])
-
-uploads = {
-    "data/facilities.json": "bronze/reference/facilities.json",
-    "data/urgences_history.jsonl": "bronze/history/urgences_history.jsonl",
-}
-for src, key in uploads.items():
-    if os.path.exists(src):
-        s3.upload_file(src, "lake", key); print("uploaded", key)
-    else:
-        print("missing", src)
-
-for page in s3.get_paginator("list_objects_v2").paginate(Bucket="lake"):
-    for o in page.get("Contents", []):
-        print(f"{o['Size']:>12}  {o['Key']}")
+fs = s3fs.S3FileSystem(key=os.getenv("MINIO_USER", "minioadmin"), secret=os.getenv("MINIO_PASSWORD", "minioadmin123"),
+                       client_kwargs={"endpoint_url": os.getenv("MINIO_ENDPOINT", "http://localhost:9000")})
+if "--list" not in sys.argv:
+    if not fs.exists("lake"):
+        fs.mkdir("lake")
+    for src, key in {"data/facilities.json": "lake/bronze/reference/facilities.json",
+                     "data/urgences_history.jsonl": "lake/bronze/history/urgences_history.jsonl"}.items():
+        if os.path.exists(src):
+            fs.put(src, key); print("uploaded", key)
+        else:
+            print("MISSING", src); sys.exit(1)
+for path, info in sorted(fs.find("lake", detail=True).items()):
+    print(f"{info['size']:>12}  {path}")

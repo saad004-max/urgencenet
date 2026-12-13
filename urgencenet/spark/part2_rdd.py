@@ -1,5 +1,5 @@
 """Part 2 - SparkCore / RDD on urgences_history.jsonl (raw data, duplicates NOT removed)."""
-import json, time
+import json, sys, time
 from operator import add
 from common import get_spark, BASE
 
@@ -23,6 +23,7 @@ print("\n== Passages par priorite (TRIAGED) ==");   [print(r) for r in by_prio.c
 print("\n== Top 5 etablissements ==");              [print(r) for r in top5]
 print("\n== Lineage (avg_wait) ==\n", avg_wait.toDebugString().decode())
 print(f"\nRDD total time: {time.time() - t0:.2f}s")
-print("Keeping the app alive 60s: open the Spark UI (http://localhost:4040) to capture the DAG / stages.")
-time.sleep(60)
+wait = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+print(f"Keeping the app alive {wait}s: open the Spark UI (http://localhost:4040) to capture the DAG / stages.")
+time.sleep(wait)
 spark.stop()

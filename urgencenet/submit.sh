@@ -2,6 +2,7 @@
 # Usage:  ./submit.sh spark/part2_rdd.py [args]
 #         ./submit.sh --class GraphXAnalysis graphx/target/scala-2.12/urgencenet-graphx_2.12-0.1.jar
 set -e
+export MSYS_NO_PATHCONV=1
 PKGS="org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,io.delta:delta-spark_2.12:3.2.0,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,graphframes:graphframes:0.8.3-spark3.5-s_2.12"
 docker exec -w /opt/project spark-master /opt/spark/bin/spark-submit \
   --master spark://spark-master:7077 \

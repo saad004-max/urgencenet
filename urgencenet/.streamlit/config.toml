@@ -1,0 +1,17 @@
+# Streamlit theme for ui/app.py (picked up when running `streamlit run ui/app.py` from this folder)
+[theme]
+primaryColor = "#257de0"
+font = "sans-serif"
+baseRadius = "medium"
+
+[theme.light]
+primaryColor = "#1b64be"
+backgroundColor = "#f9f9f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#191919"
+
+[theme.dark]
+primaryColor = "#338ced"
+backgroundColor = "#0f1115"
+secondaryBackgroundColor = "#181b21"
+textColor = "#efefef"
